@@ -13,6 +13,9 @@ This is variable of type `SkyCoopClientState`, this equal `SkyCoopClientState.HO
 This is variable of type `int`, contains your ID on the server (Host's always has ID 0). But make sure! ID isn't recalculating if someone has leave! This means if on server was players with ID 1, 2, 3, and then suddenly player with ID 2 has leave, player with ID 3 still will have ID 3, and new connected player will be ID 2 but not 4!
 
 ### Usage!
+Let's go to practice! This code send an message if you press B on your keyboard.
+I hope everything is well commented.
+
 ` 
 
 
@@ -20,7 +23,7 @@ This is variable of type `int`, contains your ID on the server (Host's always ha
         {
             Packet _packet = null;
 
-            if(SkyCoop.API.m_ClientState == SkyCoop.API.SkyCoopClientState.NONE) // If single player.
+            if(SkyCoop.API.m_ClientState == SkyCoop.API.SkyCoopClientState.NONE) // If single player then do nothing.
             {
                 return;
             }
