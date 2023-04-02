@@ -41,6 +41,8 @@ If everything done right, you will get reply.
 | Type             | Data           |
 | :---             | :---           |
 | Signed Int       | Header, always 147|
+| Signed Int       | Server name length|
+| Unicode String   | Unicode server name, use lenght you have read earlier to read this string|
 | Signed Int       | Mod version string length|
 | UTF8 string      | UTF8 formated string of mod version, use lenght you have read earlier to read this string|
 | Signed Int       | Current amout of players on server|
@@ -53,7 +55,6 @@ Server config json contains experience mode selected on server (difficulty), nam
 ### C# Example
 
 ```cs
-
         public static void Ping()
         {
             // Request of server status should be done via UDP.
@@ -74,13 +75,14 @@ Server config json contains experience mode selected on server (difficulty), nam
 
             byte[] ReturnData = Pinger.Receive(ref endPoint);
             // First 4 bytes is header, always should be 147
+            // Next 4 bytes is server name length.
+            // Next Unicode formated string of server name.
             // Next 4 bytes is Mod's version string length
             // Next UTF8 formated string of version.
             // Next 4 bytes after version string is current amout of players on server.
             // Next 4 bytes is max players slots on server.
             // Next 4 bytes is server information json string length.
             // Next Unicode formated string of server's information.
-            // Unicode formation requred for correct display of non english characters.
 
 
             int i = 0;
@@ -94,6 +96,10 @@ Server config json contains experience mode selected on server (difficulty), nam
                 return;
             }
             i += 4;
+            int ServerNameLength = BitConverter.ToInt32(ReturnData, i);
+            i += 4;
+            string ServerName = Encoding.Unicode.GetString(ReturnData, i, ServerNameLength);
+            i += ServerNameLength;
             int ServerVersionStringLength = BitConverter.ToInt32(ReturnData, i);
             i += 4;
             string ServerVersion = Encoding.UTF8.GetString(ReturnData, i, ServerVersionStringLength);
@@ -106,7 +112,7 @@ Server config json contains experience mode selected on server (difficulty), nam
             i += 4;
             string ConfigString = Encoding.Unicode.GetString(ReturnData, i, ServerConfigStringLength);
 
-            Console.WriteLine("Server version "+ ServerVersion +" Players: " + Players + "/" + PlayersMax +" Server json:");
+            Console.WriteLine(ServerName+" version " + ServerVersion +" Players: " + Players + "/" + PlayersMax +" Server json:");
             Console.WriteLine(ConfigString);
             Pinger.Close();
         }
