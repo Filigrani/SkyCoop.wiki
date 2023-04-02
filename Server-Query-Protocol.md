@@ -48,6 +48,8 @@ If everything done right, you will get reply.
 | Signed Int       | Server config json string length|
 | Unicode String   | Unicode formated json string with server config data, use lenght you have read earlier to read this string|
 
+Server config json contains experience mode selected on server (difficulty), names of players that currently on server, and status of enabled PVP.
+
 ### C# Example
 
 ```cs
