@@ -32,6 +32,21 @@ Send the following UDP query to a Sky Co-op server to get server status informat
 | :---         | :---           |  :---         |
 | Signed Int   | Message Type   | -2            |
 
+If everything done right, you will get reply.
+
+
+
+### **Reply format**
+
+| Type             | Data           |
+| :---             | :---           |
+| Signed Int       | Header, always 147|
+| Signed Int       | Mod version string length|
+| UTF8 string      | UTF8 formated string of mod version, use lenght you have read earlier to read this string|
+| Signed Int       | Current amout of players on server|
+| Signed Int       | Max slots for players|
+| Signed Int       | Server config json string length|
+| Unicode String   | Unicode formated json string with server config data, use lenght you have read earlier to read this string|
 
 ### C# Example
 
